@@ -28,20 +28,16 @@ clang-mutate <file1> <file2 ... filen> -- <any clang compiler flags>
 
 All arguments before `--` are to be files you wish to mutate, while anything after will be arguments passed to the internal tool clang uses for building source code (i.e. you can pass along arguments like `-I./include` or `-O1`). 
 
-When running the program, you'll find the terminal to be flooded with content indicating where and what has been changed during the compilation, it will look something like this:
+When running the program, you'll find the terminal to be populated with content indicating where and what has been changed during the compilation, it will look something like this:
 
 ```
-Mutated expression (</home/clang/Clang-Mutate/main.cpp:6:13, col:17>):
-`2 + 3` => `2 % 3`
-Mutated expression (</home/clang/Clang-Mutate/main.cpp:7:13, col:17>):
-`a - 54` => `a + 54`
-Mutated expression (</home/clang/Clang-Mutate/main.cpp:8:13, col:17>):
-`a * b` => `a - b`
 Mutated expression (</home/clang/Clang-Mutate/main.cpp:9:13, col:24>):
 `c / (a + 30)` => `c * (a + 30)`
 Mutated expression (</home/clang/Clang-Mutate/main.cpp:9:18, col:22>):
 `a + 30` => `a / 30`
 ```
+
+However, sometimes you'll not find anything printed, which indicates nothing was mutated.
 
 When the tool is done, you'll find yourself with object files (`.o`), which you can then run `clang` or `clang++` on to produce the finished binary.
 

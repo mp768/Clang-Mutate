@@ -35,8 +35,8 @@ class MutateVisitor : public RecursiveASTVisitor<MutateVisitor> {
   MutateVisitor(Rewriter& rw) : rw(rw) {}
 
   bool VisitBinaryOperator(BinaryOperator* bo) {
-    // 25% chance to trigger a mutation of any kind (sort of).
-    if (rand_gen() < (RAND_MAX / 4)) {
+    // 1 in 10 chance to trigger a mutation of any kind (sort of).
+    if (rand_gen() % 10 != 1) {
       return true;
     }
 
