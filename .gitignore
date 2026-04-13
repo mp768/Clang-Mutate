@@ -1,0 +1,8 @@
+# random artifacts
+*.so
+*.dylib
+*.o
+.cache/
+
+# the produced app
+clang-mutate
